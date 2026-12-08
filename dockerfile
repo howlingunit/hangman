@@ -1,10 +1,12 @@
-FROM node:16
+FROM node:24-trixie-slim
+
+RUN corepack enable pnpm
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
-RUN npm install
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 
@@ -12,4 +14,4 @@ ENV PORT=8080
 
 EXPOSE 8080
 
-CMD [ "npm", "start"]
+CMD [ "pnpm", "start" ]
